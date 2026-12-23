@@ -200,6 +200,7 @@ h1,h2,h3{margin:0;font-weight:inherit}
 .entry-sub i,.entry-role{font-style:italic}
 .entry-role{margin-left:.55em;white-space:nowrap;display:inline-block}
 .entry-def{margin-top:clamp(20px,min(3.2vw,3.5vh),36px);font-family:var(--serif);font-size:clamp(1.5rem,min(3.2vw,4vh),2.375rem);line-height:1.12;max-width:20ch}
+.entry-pitch{margin-top:clamp(12px,1.6vw,18px);font-family:var(--sans);font-size:clamp(1rem,.95rem + .25vw,1.1875rem);line-height:1.45;color:var(--ink-soft);max-width:34ch}
 .entry-note{margin-top:clamp(16px,2.4vw,26px);text-align:right;font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,1.1rem + .4vw,1.5rem);color:var(--cobalt)}
 .entry-note span{font-style:normal;font-size:1.9em;line-height:0;vertical-align:-.2em;margin-right:3px}
 .portrait{position:relative;margin:0;flex:0 0 clamp(200px,22vw,270px);background:#FFFFFF;padding:10px 10px 14px;box-shadow:0 0 0 1px rgba(30,27,51,.06),0 14px 26px -18px rgba(30,27,51,.5)}
@@ -243,6 +244,7 @@ h1,h2,h3{margin:0;font-weight:inherit}
 .pile .entry-sub{font-size:1.625rem;line-height:var(--u)}
 .pile .entry-def{margin-top:var(--u);font-size:2.25rem;line-height:var(--u)}
 .pile .entry-note{margin-top:var(--u);font-size:1.375rem;line-height:var(--u)}
+.pile .entry-pitch{position:relative;top:var(--sh,0px);margin-top:var(--u);line-height:var(--u);max-width:none}
 @media (max-width:680px){
   .pile{--u:34px;--p:30px;flex-basis:auto;width:100%}
   .pile .def-card{padding-inline:22px}
@@ -2100,6 +2102,7 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
           <h1 class="entry" id="hero-name" tabindex="-1"><i>Chi</i><b>naza</b><span class="ast" aria-hidden="true">*</span><span class="vh">, product designer</span></h1>
           <p class="entry-sub" aria-hidden="true">[<i>chee-na-aza</i>]<span class="entry-role">product designer</span></p>
           <p class="entry-def">Designing to meet people where they are.</p>
+          <p class="entry-pitch">I work across research, interaction and visual systems to make complex things easier to use.</p>
           <p class="entry-note"><span aria-hidden="true">*</span>everybody calls me Naza</p>
         </div>
         </div>
@@ -2114,7 +2117,7 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
     <section class="drawer" id="drawer" aria-labelledby="drawer-h">
       <div class="section-head">
         <h2 class="section-title" id="drawer-h"><span class="hl">Case files</span></h2>
-        <p class="torn"><span>Four of six projects, each filed with what it’s about.</span></p>
+        <p class="torn"><span>Four of seven projects, each filed with what it’s about.</span></p>
       </div>
       <ul class="cases" id="caseList"></ul>
       <div class="cases-more"><a class="pin-link" href="#work"><span class="pin-link__label">See all case files</span><span class="pin-link__pin" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
@@ -2124,7 +2127,7 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
       <article class="sheet punched">
         <h2 class="sheet-label" id="teaser-h">About me</h2>
         <p class="sheet-text">Outdated systems don’t usually fail because people can’t use better ones. They fail because no one designed them with the actual user in mind.</p>
-        <p class="sheet-text">Accessibility isn’t a feature I add at the end of a project. It’s the premise I start from, and it started long before I knew what UX was…</p>
+        <p class="sheet-text">I saw that firsthand, long before I knew what UX was…</p>
         <div class="teaser-more"><a class="pin-link" href="#about"><span class="pin-link__label">Read more<span class="vh"> about me</span></span><span class="pin-link__pin" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
       </article>
       <div class="art">
@@ -3584,7 +3587,6 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
         <dl class="pf-table">
           <div><dt>Studying</dt><dd>UX Design, SCAD Atlanta</dd></div>
           <div><dt>From</dt><dd>Abuja, Nigeria</dd></div>
-          <div><dt>Starts from</dt><dd class="pf-quote">Accessibility isn’t a feature I add at the end of a project. It’s the premise I start from.</dd></div>
           <div><dt>Status</dt><dd class="pf-status"><span class="dot" aria-hidden="true"></span>Open to internships</dd></div>
           <div><dt>Featured in</dt><dd><a class="pf-press" href="https://influentialwomen.com/connect/chinaza-mgbahurike" target="_blank" rel="noopener">Influential Women: “Ten minutes with Chinaza”<span class="vh"> (interview, opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></dd></div>
           <div><dt>Contact</dt><dd><ul class="pf-links">
@@ -3602,14 +3604,14 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
       <ol class="chapters">
         <li class="chapter">
           <div class="ch-side"><h3 class="tape-label">Abuja</h3></div>
-          <div class="ch-body"><p>I was born and raised in Abuja, Nigeria’s capital, and from the time I was old enough to hold a pencil, making things felt like breathing. I sketched obsessively, carved sculptures from candle’s my mother very much still was using, and lost entire afternoons to watercolor experiments . Creativity wasn’t just a hobby — it was how I made sense of the world. That wasn’t always easy to explain in a place where art was rarely seen as a serious career path. But my family believed in what they saw in me. That belief opened doors: school art classes, photography workshops, afternoons spent shadowing professionals who showed me what a creative life could actually look like.</p>
+          <div class="ch-body"><p>I was born and raised in Abuja, Nigeria’s capital, and from the time I was old enough to hold a pencil, making things felt like breathing. I sketched obsessively, carved sculptures from candles my mother was still very much using, and lost entire afternoons to watercolor experiments. Creativity wasn’t just a hobby — it was how I made sense of the world. That wasn’t always easy to explain in a place where art was rarely seen as a serious career path. But my family believed in what they saw in me. That belief opened doors: school art classes, photography workshops, afternoons spent shadowing professionals who showed me what a creative life could actually look like.</p>
             <div class="ch-snaps"><figure class="snap "><span class="tape" aria-hidden="true"></span><img class="photo" src="assets/about/kid-home.webp" width="1000" height="750" loading="lazy" alt="Naza as a little girl standing on a bed, hands on her knees, winking at the camera."><figcaption>At home.</figcaption></figure><figure class="snap "><span class="tape" aria-hidden="true"></span><img class="photo" src="assets/about/kid-statue.webp" width="1000" height="750" loading="lazy" alt="Naza as a little girl sitting in the lap of a giant bronze sculpture in an airport hall."><figcaption>Already up on the art.</figcaption></figure></div></div>
         </li>
         <li class="chapter">
           <div class="ch-side"><h3 class="tape-label">Oct 2022</h3></div>
-          <div class="ch-body"><p>Then came digital illustration, and everything shifted. Suddenly I wasn’t constrained by materials or budgets — I was only limited by imagination. I began curating work I was genuinely proud of, and eventually mounted a solo exhibition to raise funds for orphaned children across Abuja, giving them a Christmas worth remembering. That experience changed how I understood creativity. It wasn’t just about beauty or expression — it was a form of power. A tool for impact.</p>
+          <div class="ch-body"><p>Then came digital illustration, and everything shifted. Suddenly I wasn’t constrained by materials or budgets — I was only limited by imagination. I began curating work I was genuinely proud of, and eventually mounted a solo exhibition to raise funds for orphaned children across Abuja, giving them a Christmas worth remembering. That experience changed how I understood creativity. It wasn’t just about expression. It could change something for someone.</p>
             <figure class="exhibit-block">
-              <figcaption><span class="ex-title">Art 4 Charity Solo Exhibition</span><span class="ex-meta">Oct 2022 · Non Profit Fund Raiser</span></figcaption>
+              <figcaption><span class="ex-title">Art 4 Charity Solo Exhibition</span><span class="ex-meta">Oct 2022 · Nonprofit Fundraiser</span></figcaption>
               <ul class="ex-lead"><li><figure class="print"><span class="tape" aria-hidden="true"></span><img src="assets/about/ex-banner.webp" width="1083" height="1500" loading="lazy" alt="Naza and a guest stand either side of the exhibition banner: Art of Charity, non-profit fundraiser, solo exhibition of pictures and paintings by Chinaza Mgbahurike, Saturday 22 October 2022."></figure></li><li><figure class="print"><span class="pin" aria-hidden="true"></span><img src="assets/about/ex-pair.webp" width="1001" height="1500" loading="lazy" alt="Naza and a friend smile in front of two framed watercolours, lots 16 and 4."></figure></li></ul><ul class="exhibit-prints"><li><figure class="print"><span class="tape" aria-hidden="true"></span><img src="assets/about/ex-waterfall.webp" width="1500" height="1001" loading="lazy" alt="Naza reaches up to a framed digital painting of a waterfall, lot 13, explaining it to a woman and a young girl."></figure></li><li><figure class="print"><span class="pin" aria-hidden="true"></span><img src="assets/about/ex-seine.webp" width="1500" height="1001" loading="lazy" alt="Naza gestures at a framed photograph of the Seine, lot 2, beside a watercolour of a pink door."></figure></li><li><figure class="print"><span class="tape" aria-hidden="true"></span><img src="assets/about/ex-walk.webp" width="1500" height="1001" loading="lazy" alt="Naza, holding a recorder, gestures along a wall of framed works, lots 13 and 17."></figure></li><li><figure class="print"><span class="pin" aria-hidden="true"></span><img src="assets/about/ex-guests.webp" width="1500" height="1001" loading="lazy" alt="Naza points out a framed watercolour to a guest and her daughter while other guests look around the room."></figure></li><li><figure class="print"><span class="tape" aria-hidden="true"></span><img src="assets/about/ex-lot1.webp" width="1500" height="1001" loading="lazy" alt="Two guests look at a framed aerial photograph of the Champ de Mars, lot 1."></figure></li><li><figure class="print"><span class="pin" aria-hidden="true"></span><img src="assets/about/ex-chess.webp" width="1500" height="1001" loading="lazy" alt="A framed photograph of a black bishop standing over a fallen white king, lot 19, on a green wall."></figure></li></ul>
             </figure>
           </div>
@@ -3620,7 +3622,7 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
         </li>
         <li class="chapter">
           <div class="ch-side"><h3 class="tape-label">Finding UX</h3></div>
-          <div class="ch-body"><p>That moment cracked something open in me. I realized that <mark class="mark-hl">outdated systems don’t usually fail because people can’t use better ones — they fail because no one designed those systems with the actual user in mind.</mark> That realization led me to UX design, and it felt like arriving somewhere I’d always been headed. Here was a discipline that united everything I loved — storytelling, visual thinking, problem-solving — and anchored it to something larger: the belief that good design can be genuinely democratic. That it should work for everyone, not just the people it’s convenient to design for.</p></div>
+          <div class="ch-body"><p>That moment stayed with me. I realized that <mark class="mark-hl">outdated systems don’t usually fail because people can’t use better ones — they fail because no one designed those systems with the actual user in mind.</mark> That realization led me to UX design, and it felt like arriving somewhere I’d always been headed. Here was a discipline that united everything I loved — storytelling, visual thinking, problem-solving — and anchored it to something larger: the belief that good design can be genuinely democratic. That it should work for everyone, not just the people it’s convenient to design for.</p></div>
         </li>
         <li class="chapter">
           <div class="ch-side"><h3 class="tape-label">Now</h3></div>
@@ -3633,7 +3635,7 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
 </main>
 
 <footer class="site-foot">
-  <p>Designed and built by Naza Mgbahurike, 2026.</p>
+  <p>© 2026 Chinaza Mgbahurike. All rights reserved. Unless credited, all work and photography are my own.</p>
 </footer>
 
 <p class="toast" role="status" aria-live="polite" id="toast"></p>
