@@ -477,6 +477,13 @@ h1,h2,h3{margin:0;font-weight:inherit}
 @media (prefers-reduced-motion:reduce){.cc-col{transition:none}.cf:hover .cc-col,.cf:focus-visible .cc-col{transform:none}}
 .cf-shot .ph{display:block;width:100%;height:100%;background:#F2F1ED}
 .cf-where{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+.cf-shot img.cf-award{position:absolute;z-index:2;inset:10px 10px auto auto;width:clamp(54px,18%,84px);height:auto;aspect-ratio:360/330;object-fit:contain;transform:none;border-radius:3px;box-shadow:0 4px 12px -4px rgba(30,27,51,.45)}
+.spec-award{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.spec-award img{flex:none;width:56px;height:auto;border-radius:3px}
+.spec-meta > .is-award{flex-basis:300px}
+.sheet-award{display:flex;align-items:center;gap:14px;margin:18px 0 0;font-size:1rem;line-height:1.4}
+.sheet-award img{flex:none;width:64px;height:auto;border-radius:3px;box-shadow:0 2px 6px -2px rgba(30,27,51,.35)}
+.sheet-award a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .cf-status{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 4px;border-radius:999px;background:#121214;color:#FFFFFF;font-size:.875rem}
 .cf-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#9BE39E}
 .cf-status.is-concept::before{background:var(--butter)}
@@ -563,46 +570,39 @@ h1,h2,h3{margin:0;font-weight:inherit}
 .pocket-cta{position:absolute;right:-2%;bottom:-3%;z-index:2;transform:rotate(3deg)}
 .pocket-cta .pin-link{font-size:1rem}
 
-/* ===== Home: the résumé prints out of a typewriter ===== */
-/* same edges as the tab row and the hero folder; the sheet is sized to the typewriter's own paper so their edges meet */
-.print-station{--sw:min(560px,calc(100vw - 2 * var(--gutter) - 32px));--tw:calc(var(--sw) / .67255);
-  position:relative;overflow:hidden;width:calc(100% - 2 * var(--gutter));max-width:calc(var(--wrap) - 2 * var(--gutter));margin:clamp(104px,12vw,152px) auto 0;padding:clamp(40px,6vw,64px) 0 0;
-  background:var(--cobalt);border-radius:6px}
-.station-title{color:#fff;font-family:var(--display);font-size:clamp(2.25rem,5vw,3.5rem);text-align:center;margin-bottom:28px;padding-inline:16px}
-/* the sheet sits in front of the typewriter and is cut off at the roller, so it reads as coming straight out of it */
-.rs-clip{position:relative;z-index:3;width:var(--sw);margin:0 auto;clip-path:inset(-80px -80px 0 -80px)}
-.resume-sheet{padding:30px clamp(20px,4vw,42px) 28px}
-.rs-head{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);font-size:1rem;font-weight:400}
-.rs-title{font-family:var(--display);font-size:clamp(2rem,4vw,2.5rem);margin:20px 0 12px}
-.rs-rows{margin:0;display:grid;gap:10px}
-.rs-rows div{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);gap:2px 16px}
-@media (max-width:480px){.rs-rows div{grid-template-columns:1fr}}
-.rs-rows dt{font-size:1rem;color:var(--ink-soft)}
-.rs-rows dd{margin:0;line-height:1.45}
-.rs-rows dd .rs-sub{display:block;font-size:.9375rem;font-weight:300;color:var(--ink-soft)}
-.rs-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.rs-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
-.rs-list b{font-weight:600;align-self:baseline}
-.rs-list .rs-yr{grid-column:2;grid-row:1;align-self:baseline;font-size:.9375rem;font-weight:300;color:var(--ink-soft);white-space:nowrap}
-.rs-list .rs-role{grid-column:1 / -1;font-weight:300;color:var(--ink-soft);font-size:var(--body-s)}
-.rs-rows dd{font-size:var(--body-s)}
-.rs-rows > div{padding-block:2px}
-.rs-rows .rs-more dd{font-size:1.75rem;line-height:.6;letter-spacing:.1em;color:var(--ink-soft)}
-.rs-a{color:inherit;text-underline-offset:3px}
-.rs-links .pin-link__label{overflow-wrap:break-word}
-@media (max-width:480px){.rs-links .pin-link__label{font-size:.9375rem}}
-.rs-connect{margin-top:24px;padding-top:20px;border-top:1.5px dotted var(--ink);display:grid;justify-items:start}
-.rs-connect-label{margin:22px 0 10px;font-size:1rem;color:var(--ink-soft)}
-.rs-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
-/* two copies of the typewriter: one behind the sheet, and one in front cut to everything below the roller,
-   so the bottom of the sheet disappears into the machine */
-.tw-wrap{position:relative;width:var(--tw);margin:calc(var(--tw) * -.365) 0 0 calc(50% - var(--tw) * .50375)}
-.typewriter{position:relative;z-index:2;display:block;width:100%;max-width:none;height:auto}
-.tw-front{position:absolute;inset:0 0 auto 0;z-index:4;clip-path:inset(35.9% 0 0 0)}
-.is-waiting .resume-sheet{transform:translateY(101%)}
-.is-waiting .rs-reveal{opacity:0}
-.is-printing .resume-sheet{transition:transform 2.2s steps(12,end)}
-.is-printing .rs-reveal{transition:opacity .25s ease-out;transition-delay:calc(.5s + var(--i,0) * .16s)}
+/* ===== Home: the résumé is typed out on a hand-drawn typewriter, then pops out as the real page ===== */
+.print-station{position:relative;overflow:hidden;width:calc(100% - 2 * var(--gutter));max-width:calc(var(--wrap) - 2 * var(--gutter));margin:clamp(104px,12vw,152px) auto 0;padding:clamp(36px,5vw,60px) 16px 0;background:var(--cobalt);border-radius:6px}
+.station-title{color:#fff;font-family:var(--display);font-weight:400;font-size:clamp(2.25rem,5vw,3.5rem);line-height:1;text-align:center;margin:0 0 clamp(14px,2vw,24px);padding-inline:16px}
+.ps-stage{position:relative;width:min(100%,680px);aspect-ratio:1/.97;margin:0 auto;overflow:hidden;cursor:pointer}
+@media (max-width:640px){.ps-stage{aspect-ratio:1/1.08}}
+.ps-machine{position:absolute;left:0;top:0;width:100%}
+.ps-tw{position:relative;z-index:2;display:block;width:100%;max-width:none;height:auto;pointer-events:none;user-select:none}
+.ps-hands{position:absolute;z-index:3;left:17%;top:66%;width:66%;aspect-ratio:584/468;pointer-events:none}
+.ps-hands img{position:absolute;inset:0;width:100%;max-width:none;height:auto;visibility:hidden}
+.ps-hands img.on{visibility:visible}
+.ps-sheet{position:absolute;top:0;left:14.22%;width:73.08%;z-index:1;aspect-ratio:8.5/11;transform-origin:50% 50%}
+.ps-sheet.up{z-index:4}
+.ps-face{position:absolute;inset:0;background:#fff;overflow:hidden;border-radius:2px;box-shadow:inset 0 0 0 2px var(--ink)}
+.ps-sheet.up .ps-face{box-shadow:inset 0 0 0 2px var(--ink),0 30px 50px -24px rgba(0,0,0,.55)}
+.ps-real{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.ps-sheet.real .ps-real{opacity:1}
+.ps-sheet.real .ps-lines{opacity:0;transition:opacity .4s}
+.ps-lines i{position:absolute;display:block;background:var(--ink);opacity:.8;border-radius:1px;transform-origin:left center;transform:scaleX(0)}
+.ps-lines i.on{transform:scaleX(1)}
+.ps-slot{position:absolute;left:20%;top:5%;width:60%;aspect-ratio:8.5/11;pointer-events:none}
+@media (max-width:640px){.ps-slot{left:11%;top:3%;width:78%}}
+.ps-wrap{position:relative}
+/* the buttons sit beside the card on wide screens, and under the typewriter where there is no room at the side */
+.ps-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;padding:18px 0 26px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.ps-wrap.is-side .ps-cta{position:absolute;flex-direction:column;align-items:flex-start;padding:0}
+.is-typed .ps-cta,.ps-cta:focus-within{opacity:1;transform:none}
+.ps-open{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:var(--cobalt);font-weight:700;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.ps-open:hover{background:var(--butter);color:var(--ink)}
+.ps-again{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1.5px solid rgba(255,255,255,.8);border-radius:999px;background:none;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;white-space:nowrap}
+.ps-again:hover{background:#fff;color:var(--cobalt)}
+.print-station :focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:400px){.station-title{font-size:clamp(1.75rem,9vw,2.25rem)}}
+@media (prefers-reduced-motion:reduce){.ps-cta,.ps-real,.ps-sheet.real .ps-lines{transition:none}}
 .site-foot{max-width:var(--wrap);margin:0 auto;padding:28px var(--gutter) 36px;font-size:1rem;color:var(--ink-soft)}
 
 /* ===== Work list: one manila folder card per project, domain on the tab ===== */
@@ -2071,6 +2071,42 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
 /* pins stay round: ink with a white ring, accent when on, eased */
 .trp-pin,.hm-pin{transition:background-color .25s var(--ease),transform .25s var(--ease),opacity .25s var(--ease)}
 @media (prefers-reduced-motion:reduce){.pin-link,.pin-link__pin,.cf-go,.cat-btn,.tabs-line button,.trp-pin,.hm-pin,.ra-btn,.vid-btn,.trp-nav button,.hm-anat-nav button,.hero-down,.hero-down span,.text-link{transition:none}}
+
+/* ===== Home: Off the clock, prints hung up to dry on a darkroom line ===== */
+.otc{margin-top:clamp(88px,11vw,136px);padding:clamp(32px,4vw,52px) 0 clamp(24px,3vw,40px);background:#1E1B33;color:#fff}
+.otc-head{max-width:var(--wrap);margin:0 auto clamp(10px,1.6vw,18px);padding:0 var(--gutter);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px}
+.otc-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(2.25rem,1.5rem + 2.6vw,3.75rem);line-height:.95;color:#fff}
+.otc-sub{margin:6px 0 0;font-size:1.0625rem;color:#fff}
+.otc-ctrls{display:flex;gap:10px}
+.otc-btn{display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);background:transparent;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s,color .2s}
+.otc-btn:hover{background:#fff;color:#1E1B33}
+.otc-btn svg{width:18px;height:18px}
+.otc :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.otc-line{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;padding:0 var(--gutter) 6px}
+.otc-line::-webkit-scrollbar{display:none}
+.otc-line ul{position:relative;display:flex;align-items:flex-start;gap:clamp(18px,2.4vw,34px);width:max-content;margin:0;padding:22px 0 26px;list-style:none}
+.otc-line ul::before{content:"";position:absolute;left:-200px;right:-200px;top:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.85)}
+.otc-grp{align-self:flex-start;margin-top:10px;padding:10px 12px;border-radius:2px;background:var(--butter,#FFD84D);color:var(--ink);font-weight:800;font-size:.75rem;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);scroll-snap-align:start}
+.otc-hang{--pw:clamp(150px,46vw,210px);position:relative;scroll-snap-align:start;transform-origin:50% -8px;transform:rotate(var(--r))}
+.otc-hang.is-swaying{animation:otc-sway 2.4s cubic-bezier(.33,1,.68,1)}
+@keyframes otc-sway{0%{transform:rotate(calc(var(--r) - 4deg))}35%{transform:rotate(calc(var(--r) + 2.5deg))}65%{transform:rotate(calc(var(--r) - 1deg))}100%{transform:rotate(var(--r))}}
+.otc-pin{position:absolute;z-index:2;left:50%;top:-14px;width:12px;height:30px;margin-left:-6px;border-radius:2px;background:#D0B090;box-shadow:inset -4px 0 0 #B8956F}
+.otc-pin::after{content:"";position:absolute;left:3px;right:3px;top:12px;height:3px;border-radius:2px;background:#8A8F99}
+.otc-prt{display:block;padding:8px 8px 0;border:0;background:#fff;cursor:zoom-in;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+.otc-prt img{display:block;width:var(--pw);max-width:none;height:auto;filter:brightness(1.9) sepia(.5) contrast(.45);opacity:.7;transition:filter 1.8s ease-out,opacity 1.8s ease-out}
+.otc-hang.is-dev .otc-prt img{filter:none;opacity:1}
+.otc-cap{display:block;width:var(--pw);padding:7px 2px 9px;color:var(--ink);font-weight:600;font-size:.8125rem;line-height:1.2;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.otc-viewer{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(20,20,40,.82)}
+.otc-viewer[hidden]{display:none}
+.otc-vcard{position:relative;max-width:min(92vw,900px);padding:12px 12px 0;background:#fff;color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.otc-vcard img{display:block;max-height:72vh;width:auto;max-width:100%;margin:0 auto}
+.otc-vfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px 12px}
+.otc-vfoot b{font-family:var(--display);font-weight:500;font-size:1.5rem;line-height:1}
+.otc-vfoot p{margin:4px 0 0;color:var(--ink-soft);font-size:1rem}
+.otc-close{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.otc-close:hover{background:var(--ink);color:#fff}
+.otc-vcard :focus-visible{outline-color:var(--cobalt)}
+@media (prefers-reduced-motion:reduce){.otc-hang.is-swaying{animation:none}.otc-prt img{transition:none}}
 </style>
 </head>
 <body>
@@ -2128,6 +2164,7 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
         <h2 class="sheet-label" id="teaser-h">About me</h2>
         <p class="sheet-text">Outdated systems don’t usually fail because people can’t use better ones. They fail because no one designed them with the actual user in mind.</p>
         <p class="sheet-text">I saw that firsthand, long before I knew what UX was…</p>
+        <p class="sheet-award"><img src="assets/tracer/ida-hm-2026.webp" width="360" height="330" alt=""><span>My project Tracer won an <a href="https://www.idesignawards.com/social/zoom.php?eid=9-69918-26" target="_blank" rel="noopener">Honorable Mention at the International Design Awards 2026<span class="vh"> (opens in a new tab)</span></a>.</span></p>
         <div class="teaser-more"><a class="pin-link" href="#about"><span class="pin-link__label">Read more<span class="vh"> about me</span></span><span class="pin-link__pin" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
       </article>
       <div class="art">
@@ -2159,30 +2196,69 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
       </div>
     </section>
 
-    <section class="print-station" id="printStation" aria-labelledby="resume-h">
-      <p class="station-title" aria-hidden="true">Fresh off the typewriter</p>
-      <div class="rs-clip">
-        <article class="resume-sheet sheet">
-          <div class="rs-head rs-reveal" style="--i:0"><span>Chinaza Mgbahurike</span><span>Product designer</span></div>
-          <h2 class="rs-title rs-reveal" id="resume-h" tabindex="-1" style="--i:1"><span class="hl">Résumé</span></h2>
-          <dl class="rs-rows">
-            <div class="rs-reveal" style="--i:2"><dt>Education</dt><dd>Savannah College of Art and Design, B.F.A. in User Experience (UX) Design<span class="rs-sub">Expected May 2027 · GPA 3.79</span></dd></div>
-            <div class="rs-reveal" style="--i:3"><dt>Projects</dt><dd><ul class="rs-list"><li><b>SCADpro × Delta Air Lines</b><span class="rs-yr">2026</span><span class="rs-role">UX designer</span></li><li><b>The Tracer</b><span class="rs-yr">2026</span><span class="rs-role">UX designer</span></li></ul></dd></div>
-            <div class="rs-reveal rs-more" style="--i:4" aria-hidden="true"><dt></dt><dd>…</dd></div>
-          </dl>
-          <div class="rs-connect rs-reveal" style="--i:5">
-            <a class="pin-link pin-link--lead pin-link--plain" id="rsDl" href="assets/resume/Chinaza_Mgbahurike_Resume.pdf" target="_blank" rel="noopener"><span class="pin-link__label">Download résumé (PDF)</span><span class="vh"> (opens in a new tab)</span></a>
-            <p class="rs-connect-label">Or reach me directly</p>
-            <ul class="rs-links">
-              <li><a class="pin-link pin-link--plain" href="mailto:chinazamgbahurike@gmail.com"><span class="pin-link__label">chinazamgbahurike@gmail.com</span></a></li>
-              <li><a class="pin-link pin-link--plain" href="https://www.linkedin.com/in/chinaza-naza-mgbahurike-68b167309/" target="_blank" rel="noopener"><span class="pin-link__label">LinkedIn</span><span class="vh"> (opens in a new tab)</span></a></li>
-            </ul>
-          </div>
-        </article>
+    <section class="otc" aria-labelledby="otc-h">
+      <div class="otc-head">
+        <div><h2 class="otc-title" id="otc-h">Off the clock</h2><p class="otc-sub">Hung up to dry. Scroll the line, tap a print.</p></div>
+        <div class="otc-ctrls"><button class="otc-btn" type="button" data-d="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="otc-btn" type="button" data-d="1" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       </div>
-      <div class="tw-wrap">
-        <img class="typewriter" src="assets/typewriter.svg" width="312" height="315.5" alt="">
-        <img class="typewriter tw-front" src="assets/typewriter.svg" width="312" height="315.5" alt="">
+      <div class="otc-line" tabindex="0" aria-label="Photos on the line, scroll sideways"><ul></ul></div>
+      <div class="otc-viewer" hidden role="dialog" aria-modal="true" aria-label="Photo"><div class="otc-vcard"><img alt=""><div class="otc-vfoot"><div><b></b><p></p></div><button class="otc-close" type="button">Close</button></div></div></div>
+    </section>
+    <script>
+    /* Off the clock: prints develop as they reach the view, and come down big when tapped */
+    (function(){
+      var sec = document.querySelector(".otc"); if (!sec) return;
+      var P = [
+        {t:"City walks", line:"A summer of walking everywhere.", ph:[["acorn-me","two_thumbs_up_on_cobblestones","Naza giving two thumbs up on a cobblestone lane of brick row houses"],["mural","found_the_mural","Naza presenting a large illustrated Boston mural"],["bench","made_a_bronze_friend","Naza on a park bench beside a bronze statue"],["quincy","quincy_market_moment","Naza standing in front of Quincy Market"],["mfa","mfa_but_make_it_tiny","Naza standing small beside large black MFA Boston letters"]]},
+        {t:"Live events", line:"I dress for the show, every time.", ph:[["arena","pre_show_fit_check","Naza in white sunglasses in an arena before a concert"],["fanfest","world_cup_summer","Naza giving a peace sign at the FIFA Fan Festival letters"],["comedy","comedy_night_marquee","Naza pointing at a theater marquee for a comedy show"],["singer","front_row_for_this","A singer in a sequined dress on a blue-lit stage, shot by Naza from the crowd"],["band-selfie","made_the_band_selfie","Naza giving two thumbs up in the front row of a packed crowd, in the band\u2019s selfie from the stage"]]},
+        {t:"Theme parks", line:"If it drops, I\u2019m in line.", ph:[["coaster","it_drops_im_in","Naza giving two thumbs up in front of a wooden roller coaster"],["sixflags","arms_up_no_regrets","Naza with arms raised behind big red Six Flags letters"]]},
+        {t:"Aquariums", line:"I could stand at the tank for an hour.", ph:[["shark","shark_said_hi","Naza looking surprised as a shark swims overhead"],["jelly","jelly_mode","A glowing jellyfish against a black tank"]]},
+        {t:"Beach days", line:"Sunglasses off, book open.", ph:[["deckchair","deck_chair_szn","Naza smiling in a striped deck chair on sand"],["sand","drew_the_sun","A hand holding sunglasses over a sun drawn in the sand"]]},
+        {t:"On the water", line:"Any chance to get in a kayak.", ph:[["kayak-friend","captain_of_the_kayak","Selfie of Naza and a friend in a kayak on the river, with sailboats behind them"]]},
+        {t:"Game nights", line:"Uno gets competitive here.", ph:[["uno-night","uno_gets_personal","Uno cards spread across a leather ottoman during a game night"]]},
+        {t:"Photo walks", line:"Photography is how I notice things.", ph:[["pond","quiet_pond","A still pond framed by pine trunks and leaves, shot by Naza"],["acorn","sunlit_cobbles","A sunlit cobblestone lane lined with brick row houses, shot by Naza"]]}
+      ];
+      var R = [-2.5,1.8,-1.2,2.6,-1.8,1.2,-2.2,2], n = 0, line = sec.querySelector(".otc-line"), ul = line.querySelector("ul"),
+        v = sec.querySelector(".otc-viewer"), vimg = v.querySelector("img"), vb = v.querySelector("b"), vp = v.querySelector(".otc-vfoot p"), close = v.querySelector(".otc-close"),
+        reduce = matchMedia("(prefers-reduced-motion: reduce)"), opener = null;
+      var src = function(k){ return "assets/about/life/" + k + ".webp"; };
+      ul.innerHTML = P.map(function(p,gi){
+        return '<li class="otc-grp" aria-hidden="true">' + p.t + '</li>' + p.ph.map(function(f){
+          return '<li class="otc-hang" style="--r:' + R[n++ % 8] + 'deg"><span class="otc-pin" aria-hidden="true"></span><button class="otc-prt" type="button" data-g="' + gi + '" data-k="' + f[0] + '" data-alt="' + f[2] + '"><img src="' + src(f[0]) + '" alt="' + f[2] + '" loading="lazy" decoding="async"><span class="otc-cap">' + f[1] + '.jpg</span></button></li>';
+        }).join("");
+      }).join("");
+      var hangs = [].slice.call(ul.querySelectorAll(".otc-hang"));
+      if (reduce.matches || !("IntersectionObserver" in window)) hangs.forEach(function(h){ h.classList.add("is-dev"); });
+      else {
+        var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if (!e.isIntersecting) return; var h = e.target;
+          setTimeout(function(){ h.classList.add("is-dev","is-swaying"); }, (hangs.indexOf(h) % 5) * 120); io.unobserve(h); }); }, { threshold: .5 });
+        hangs.forEach(function(h){ io.observe(h); });
+      }
+      sec.querySelector(".otc-ctrls").addEventListener("click", function(e){ var b = e.target.closest(".otc-btn"); if (b) line.scrollBy({ left: +b.dataset.d * line.clientWidth * .7, behavior: reduce.matches ? "auto" : "smooth" }); });
+      ul.addEventListener("click", function(e){ var b = e.target.closest(".otc-prt"); if (!b) return; var p = P[+b.dataset.g];
+        opener = b; vimg.src = src(b.dataset.k); vimg.alt = b.dataset.alt; vb.textContent = p.t; vp.textContent = p.line; v.hidden = false; close.focus(); });
+      function shut(){ v.hidden = true; if (opener) opener.focus(); }
+      close.addEventListener("click", shut);
+      v.addEventListener("click", function(e){ if (e.target === v) shut(); });
+      v.addEventListener("keydown", function(e){ if (e.key === "Escape") shut(); if (e.key === "Tab"){ e.preventDefault(); close.focus(); } });
+    })();
+    </script>
+
+    <section class="print-station" id="printStation" aria-labelledby="resume-h">
+      <h2 class="station-title" id="resume-h" tabindex="-1">Fresh off the typewriter</h2>
+      <div class="ps-wrap">
+      <div class="ps-stage">
+        <div class="ps-machine" aria-hidden="true">
+          <img class="ps-tw" src="assets/resume/ps-typewriter.webp" width="1000" height="1157" alt="">
+          <div class="ps-sheet"><div class="ps-face"><div class="ps-lines"></div><img class="ps-real" src="assets/resume/ps-resume-page1.webp" width="1100" height="1424" alt=""></div></div>
+          <div class="ps-hands"><img src="assets/resume/ps-hands0.webp" width="584" height="468" alt=""><img src="assets/resume/ps-hands1.webp" width="584" height="468" alt=""><img class="on" src="assets/resume/ps-hands2.webp" width="584" height="468" alt=""></div>
+        </div>
+        <div class="ps-slot" aria-hidden="true"></div>
+      </div>
+        <div class="ps-cta">
+          <a class="ps-open" id="rsDl" href="assets/resume/Chinaza_Mgbahurike_Resume.pdf" target="_blank" rel="noopener">Open résumé (PDF)<span class="vh"> (opens in a new tab)</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <button class="ps-again" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="ps-again-t">Type it again</span></button>
+        </div>
       </div>
     </section>
   </div>
@@ -3588,6 +3664,7 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
           <div><dt>Studying</dt><dd>UX Design, SCAD Atlanta</dd></div>
           <div><dt>From</dt><dd>Abuja, Nigeria</dd></div>
           <div><dt>Status</dt><dd class="pf-status"><span class="dot" aria-hidden="true"></span>Open to internships</dd></div>
+          <div><dt>Recognition</dt><dd><a class="pf-press" href="https://www.idesignawards.com/social/zoom.php?eid=9-69918-26" target="_blank" rel="noopener">International Design Awards 2026, Honorable Mention (Tracer)<span class="vh"> (opens in a new tab)</span></a></dd></div>
           <div><dt>Featured in</dt><dd><a class="pf-press" href="https://influentialwomen.com/connect/chinaza-mgbahurike" target="_blank" rel="noopener">Influential Women: “Ten minutes with Chinaza”<span class="vh"> (interview, opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></dd></div>
           <div><dt>Contact</dt><dd><ul class="pf-links">
             <li><a class="pin-link js-resume" href="assets/resume/Chinaza_Mgbahurike_Resume.pdf" target="_blank" rel="noopener"><span class="pin-link__label">Résumé (PDF)</span><span class="pin-link__pin" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li>
@@ -3683,7 +3760,7 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
       summary:"A handheld reader for early elementary students. Shaped like a highlighter, it reads text aloud so struggling readers can keep going on their own.",
       peeks:[["pk-pencil",96,996],["pk-coral",355,1159],["pk-ruler",140,1040],["pk-royal",432,1126]], context:"", status:"Concept", coverImg:"assets/tracer/tr-cover.webp", tocTitle:"Contents",
       heroImg:["assets/tracer/tr-hero.webp",2400,1350,"A child’s hand holds a coral Tracer with a cobalt grip, running its clear tip along the line The big cat in a picture book, while the words the big cat float up from the page. Text on the image: tracer, Read it yourself.","AI render"],
-      tools:"Foam models, Gemini, ChatGPT, Vizcom", fields:[["Role","Product designer"],["Team","Solo"],["Duration","10 weeks"],["Date","March 2026"]] },
+      award:{label:"International Design Awards 2026, Honorable Mention", url:"https://www.idesignawards.com/social/zoom.php?eid=9-69918-26", badge:"assets/tracer/ida-hm-2026.webp"}, tools:"Foam models, Gemini, ChatGPT, Vizcom", fields:[["Role","Product designer"],["Team","Solo"],["Duration","10 weeks"],["Date","March 2026"]] },
     { id:"flyguide", name:"FlyGuide", short:"Airport navigation, curb to gate", tagline:"A guide, not a map", domain:"Navigation", cover:"sage", stack:"stack-grid-cobalt", type:"travel", discipline:"UX and design systems",
       summary:"A digital design system and app that guides travelers through the airport step by step, built for the people with the least margin for error.",
       peeks:[["pk-passport",264,360],["pk-pass",837,318],["pk-tag",771,144]], context:"", status:"Concept", coverImg:"assets/flyguide/fg-ad-poster.webp", tocTitle:"Itinerary",
@@ -3752,11 +3829,11 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
     return '<li><a class="case cf" href="#' + p.id + '"><span class="cf-file" aria-hidden="true"></span>' +
       '<span class="cf-tab">' + sticker(p.type) + types[p.type].label + '</span>' +
       (p.peeks ? '<span class="cf-pieces cf-pieces--' + p.id + '" aria-hidden="true">' + p.peeks.map(function(k,i){ return '<span class="cf-pc cf-pc' + (i+1) + '"><img src="assets/' + p.id + '/' + k[0] + '.webp" width="' + k[1] + '" height="' + k[2] + '" alt=""></span>'; }).join("") + '</span>' : '') +
-      '<span class="cf-card"><span class="cf-shot">' + (p.coverCols ? coverCols(p.coverCols) : p.coverImg ? '<img src="' + p.coverImg + '" alt="">' : '<span class="ph">' + p.name + ' cover image</span>') + (p.heroVideo ? '<video class="hover-vid" muted loop playsinline preload="none" aria-hidden="true" src="' + p.heroVideo[0] + '"></video>' : '') +
+      '<span class="cf-card"><span class="cf-shot">' + (p.coverCols ? coverCols(p.coverCols) : p.coverImg ? '<img src="' + p.coverImg + '" alt="">' : '<span class="ph">' + p.name + ' cover image</span>') + (p.award ? '<img class="cf-award" src="' + p.award.badge + '" width="360" height="330" alt="">' : '') + (p.heroVideo ? '<video class="hover-vid" muted loop playsinline preload="none" aria-hidden="true" src="' + p.heroVideo[0] + '"></video>' : '') +
       '</span>' +
       '<span class="cf-meta"><span class="cf-where">' + (/^Concept/.test(st) ? '<span class="cf-status is-concept">Concept</span>' : '') + (year(p) ? '<span>' + year(p) + '</span>' : '') + '</span><span class="cf-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>' +
       '<span class="cf-name">' + (p.title || p.name) + '</span>' +
-      '<span class="cf-short">' + p.short + '</span>' +
+      '<span class="cf-short">' + p.short + (p.award ? '<span class="vh">. ' + p.award.label + '</span>' : '') + '</span>' +
       '<span class="cf-tags"><span>' + p.domain + '</span><span>' + p.discipline + '</span></span></span></a></li>';
   }
   $("#caseList").innerHTML = projects.slice(0, 4).map(caseCard).join("");
@@ -3819,21 +3896,87 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
   lb.addEventListener("keydown", function(e){ if (e.key === "ArrowRight") lbShow(lbI + 1); if (e.key === "ArrowLeft") lbShow(lbI - 1); });
   lb.addEventListener("close", function(){ if (lbFrom) lbFrom.focus(); });
 
-  /* Résumé print: the one orchestrated motion moment */
-  var station = $("#printStation");
-  if (!reduce.matches && "IntersectionObserver" in window){
-    station.classList.add("is-waiting");
-    var printIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting){
-          station.classList.add("is-printing");
-          requestAnimationFrame(function(){ station.classList.remove("is-waiting"); });
-          printIO.disconnect();
-        }
-      });
-    }, { threshold: 0.35 });
-    printIO.observe(station);
-  }
+  /* Résumé: the one orchestrated motion moment. Hands type the top of the page, then it pops out as the real résumé */
+  (function(){
+    var el = $("#printStation"); if (!el) return;
+    var stage = el.querySelector(".ps-stage"), mach = el.querySelector(".ps-machine"), tw = mach.querySelector(".ps-tw"),
+      sheet = mach.querySelector(".ps-sheet"), lines = sheet.querySelector(".ps-lines"), slot = el.querySelector(".ps-slot"),
+      cta = el.querySelector(".ps-cta"), hands = mach.querySelector(".ps-hands"), frames = [].slice.call(hands.querySelectorAll("img"));
+    /* the top of the real résumé as simple lines: x, y, width, height (fractions of the page); 1 marks a rule */
+    var L = [[.29,.066,.41,.012],[.215,.088,.565,.006],[.088,.113,.105,.007],[.088,.126,.819,.0016,1],[.088,.137,.82,.006],[.088,.154,.77,.006],[.088,.196,.06,.007],[.088,.208,.819,.0016,1],[.088,.218,.79,.006],[.088,.234,.73,.006]];
+    var TY = .4216, CY = .4397; /* typing line and roller, as fractions of the typewriter's height */
+    lines.innerHTML = L.map(function(l){ return '<i style="left:'+l[0]*100+'%;top:'+l[1]*100+'%;width:'+l[2]*100+'%;height:max('+(l[4]?1:2)+'px,'+l[3]*100+'%)"></i>'; }).join("");
+    var bars = [].slice.call(lines.children), run = 0, anims = [], tick = null;
+    function m(){ var H = tw.offsetHeight; return { H:H, ph:sheet.offsetHeight, pw:sheet.offsetWidth, Ty:TY*H, Cy:CY*H }; }
+    function topFor(i,g){ return g.Ty - (L[i][1] + L[i][3]) * g.ph - 2; }
+    function pose(x,top,g){ return { transform:"translate("+x+"px,"+top+"px)", clipPath:"inset(0 0 "+Math.max(0, top + g.ph - g.Cy)+"px 0)" }; }
+    function A(n,kf,o){ o.fill = o.fill || "forwards"; var a = n.animate(kf,o); anims.push(a); return a.finished; }
+    function show(f){ frames.forEach(function(im,j){ im.classList.toggle("on", j === f); }); }
+    function typingHands(on){
+      clearInterval(tick); if (!on){ show(2); hands.style.transform = ""; return; }
+      var seq = [0,2,1,2], k = 0;
+      tick = setInterval(function(){ show(seq[k++ % 4]); hands.style.transform = "translate("+(Math.random()-.5)*3+"px,"+(Math.random()-.5)*3+"px) rotate("+(Math.random()-.5)*1.2+"deg)"; }, 105);
+    }
+    function off(n){ var x = 0, y = 0; while (n && n !== stage){ x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return [x,y]; }
+    function finalT(){
+      var g = m(), s = off(slot), mm = off(mach), sc = slot.offsetWidth / g.pw;
+      var cx = s[0] + slot.offsetWidth/2 - mm[0], cy = s[1] + slot.offsetHeight/2 - mm[1];
+      return "translate("+(cx - sheet.offsetLeft - g.pw/2)+"px,"+(cy - g.ph/2)+"px) scale("+sc+") rotate(-2deg)";
+    }
+    var wrap = stage.parentNode;
+    function placeCta(){
+      var room = (wrap.clientWidth - stage.offsetWidth) / 2, side = room >= 290;
+      wrap.classList.toggle("is-side", side);
+      if (!side){ cta.style.left = cta.style.top = ""; return; }
+      var s = off(slot);
+      cta.style.left = stage.offsetLeft + stage.offsetWidth + 32 + "px";
+      cta.style.top = stage.offsetTop + s[1] + slot.offsetHeight - cta.offsetHeight + "px";
+    }
+    function stopAll(){ anims.forEach(function(a){ a.cancel(); }); anims = []; typingHands(false); }
+    function reset(){
+      stopAll(); el.classList.remove("is-typed"); sheet.classList.remove("up","real"); bars.forEach(function(b){ b.classList.remove("on"); });
+      var g = m(), p = pose(0, topFor(0,g), g); sheet.style.transform = p.transform; sheet.style.clipPath = p.clipPath; placeCta();
+    }
+    function finish(){
+      run++; stopAll(); bars.forEach(function(b){ b.classList.add("on"); }); sheet.classList.add("up","real");
+      sheet.style.clipPath = "none"; sheet.style.transform = finalT(); placeCta(); el.classList.add("is-typed"); hands.style.transform = "translateY(70%)";
+    }
+    function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+    async function play(){
+      var me = ++run; reset(); var g = m(), live = function(){ return me === run; };
+      await wait(250); if (!live()) return; typingHands(true);
+      for (var i = 0; i < L.length; i++){
+        var top = topFor(i,g), rule = L[i][4], w = L[i][2], n = rule ? 1 : Math.max(3, Math.round(w*24)), d = rule ? 70 : 30 + w*150, sh = rule ? 0 : -w*g.pw*.12;
+        var p1 = A(bars[i], [{transform:"scaleX(0)"},{transform:"scaleX(1)"}], {duration:d, easing:"steps("+n+",end)"});
+        var p2 = A(sheet, [pose(0,top,g), pose(sh,top,g)], {duration:d, easing:"steps("+n+",end)"});
+        if (!rule) A(tw, [{transform:"translateY(0)"},{transform:"translateY(1.5px)"},{transform:"translateY(0)"}], {duration:d/n, iterations:n, fill:"none"});
+        await Promise.all([p1,p2]); if (!live()) return; bars[i].classList.add("on");
+        var nt = i + 1 < L.length ? topFor(i+1,g) : top;
+        await A(sheet, [pose(sh,top,g), pose(0,nt,g)], {duration:70, easing:"cubic-bezier(.33,1,.68,1)"}); if (!live()) return;
+      }
+      typingHands(false); await wait(160); if (!live()) return;
+      var last = topFor(L.length-1,g), lifted = "translate(0px,"+(last - g.H*.06)+"px) scale(1.03) rotate(0deg)";
+      A(hands, [{transform:"translateY(0)"},{transform:"translateY(70%)"}], {duration:360, easing:"steps(4,end)"});
+      sheet.classList.add("up");
+      await A(sheet, [pose(0,last,g), {transform:lifted, clipPath:"inset(0 0 0px 0)"}], {duration:460, easing:"cubic-bezier(.5,0,.2,1)"}); if (!live()) return;
+      setTimeout(function(){ if (live()) sheet.classList.add("real"); }, 220);
+      await A(sheet, [{transform:lifted, clipPath:"none"}, {transform:finalT(), clipPath:"none"}], {duration:760, easing:"cubic-bezier(.22,1.2,.36,1)"}); if (!live()) return;
+      finish();
+    }
+    var can = !reduce.matches && "IntersectionObserver" in window && !!sheet.animate;
+    reset();
+    if (!can) finish();
+    else {
+      var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting){ io.disconnect(); play(); } }); }, { threshold: .4 });
+      io.observe(stage);
+    }
+    stage.addEventListener("click", function(e){ if (!e.target.closest(".ps-cta") && !el.classList.contains("is-typed")) finish(); });
+    cta.addEventListener("focusin", function(){ if (!el.classList.contains("is-typed")) finish(); });
+    el.querySelector(".ps-again").addEventListener("click", function(){ if (can) play(); else finish(); });
+    /* re-measure whenever the stage changes size, including when Home is shown again after another page */
+    function relayout(){ if (el.classList.contains("is-typed")){ sheet.style.transform = finalT(); placeCta(); } else if (!run) reset(); }
+    if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(stage.parentNode); else window.addEventListener("resize", relayout);
+  })();
 
   /* Case file top section, laid out like an archive spec sheet */
   function cell(label, value, cls){ return '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + label + '</dt><dd>' + value + '</dd></div>'; }
@@ -3844,7 +3987,7 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
     function val(v){ return v && v !== "To add" ? v : missing; }
     return '<header class="spec"><h1 class="spec-title" tabindex="-1">' + (p.title || p.name) + '</h1><p class="spec-sub torn"><span>' + (p.tagline || p.short) + '</span></p>' +
       '<dl class="spec-meta">' + cell("Area", p.domain) + cell("Year", y || missing) + cell("Discipline", p.discipline) +
-      (p.status ? cell("Status", p.status) : "") + '</dl>' +
+      (p.status ? cell("Status", p.status) : "") + (p.award ? cell("Award", '<a class="spec-award" href="' + p.award.url + '" target="_blank" rel="noopener"><img src="' + p.award.badge + '" width="360" height="330" alt=""><span>' + p.award.label + '<span class="vh"> (opens in a new tab)</span></span></a>', "is-award") : "") + '</dl>' +
       '<div class="spec-hero">' + (p.heroVideo ? '<figure class="hero-vid"><video muted loop playsinline preload="metadata" poster="' + p.heroVideo[1] + '" width="' + p.heroVideo[2] + '" height="' + p.heroVideo[3] + '" aria-label="' + p.heroVideo[4] + '"><source src="' + p.heroVideo[0] + '" type="video/mp4"></video><button class="vid-btn" type="button" aria-label="Play video"></button>' + '</figure>' : p.heroImg ? '<figure class="hero-img fig-wrap"><img src="' + p.heroImg[0] + '" width="' + p.heroImg[1] + '" height="' + p.heroImg[2] + '" alt="' + p.heroImg[3] + '">' + (p.heroImg[4] ? '<span class="ai-tag">' + p.heroImg[4] + '</span>' : '') + '</figure>' : '<div class="ph">' + p.name + ' hero image</div>') + '</div>' +
       '<dl class="spec-grid">' + cell("Project", p.summary, "wide") +
       cell("Category", '<span class="platform">' + sticker(p.type) + types[p.type].label + '</span>') +
