@@ -603,6 +603,33 @@ h1,h2,h3{margin:0;font-weight:inherit}
 .print-station :focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:400px){.station-title{font-size:clamp(1.75rem,9vw,2.25rem)}}
 @media (prefers-reduced-motion:reduce){.ps-cta,.ps-real,.ps-sheet.real .ps-lines{transition:none}}
+/* ===== Not found: a hand-drawn caution sign ===== */
+.nf{display:grid;align-items:center;gap:clamp(24px,4vw,64px);width:calc(100% - 2 * var(--gutter));max-width:calc(var(--wrap) - 2 * var(--gutter));min-height:min(78vh,760px);margin:clamp(24px,4vw,48px) auto 0;padding:clamp(32px,5vw,72px) clamp(20px,5vw,80px);border-radius:6px;background:var(--cobalt);color:#fff}
+@media (min-width:880px){.nf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:879px){.nf-art{order:-1}}
+.nf-kicker{margin:0;font-weight:800;font-size:.8125rem;line-height:1;letter-spacing:.1em;text-transform:uppercase}
+.nf h1{margin:12px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,1.6rem + 3.4vw,4.5rem);line-height:.98;letter-spacing:-.02em;color:#fff;max-width:12ch}
+.nf-line{margin:18px 0 0;max-width:38ch;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem)}
+.nf-home{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 24px;border-radius:999px;background:#fff;color:var(--cobalt);font-weight:700;font-size:1.0625rem;text-decoration:none}
+.nf-home:hover{background:var(--butter);color:var(--ink)}
+.nf :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nf-art{display:grid;justify-items:center}
+.nf-sign{position:relative;width:min(330px,74vw);padding-bottom:28px}
+.nf-body{position:relative;transform-origin:50% 100%;container-type:inline-size}
+.nf-body img{display:block;width:100%;max-width:none;height:auto}
+.nf-puddle{position:absolute;left:-18%;bottom:0;width:136%;height:auto}
+.nf-caution,.nf-code,.nf-sub{position:absolute;left:0;right:0;text-align:center;color:#1E1B33;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.nf-caution{top:22%;font-size:9.6cqi}
+.nf-pict{position:absolute;left:31%;top:33%;width:38%;height:auto}
+.nf-code{top:52%;font-family:var(--display);font-weight:500;letter-spacing:0;font-size:31cqi;line-height:1}
+.nf-sub{top:76%;font-size:6.6cqi}
+.nf-f2{visibility:hidden}
+.nf.is-slip .nf-f1{visibility:hidden}.nf.is-slip .nf-f2{visibility:visible}
+.nf.is-go .nf-body{animation:nf-set .9s steps(1,end) both}
+@keyframes nf-set{0%{transform:translateY(-60px) rotate(-8deg);opacity:0}16%{transform:translateY(-34px) rotate(5deg);opacity:1}32%{transform:translateY(-8px) rotate(-4deg)}48%{transform:translateY(0) rotate(3deg)}64%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}100%{transform:none}}
+.nf.is-go .nf-puddle{animation:nf-puddle .4s ease-out .8s both}
+@keyframes nf-puddle{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nf.is-go .nf-body,.nf.is-go .nf-puddle{animation:none}}
 .site-foot{max-width:var(--wrap);margin:0 auto;padding:28px var(--gutter) 36px;font-size:1rem;color:var(--ink-soft)}
 
 /* ===== Work list: one manila folder card per project, domain on the tab ===== */
@@ -3648,6 +3675,33 @@ body:has(#view-play:not([hidden])) .tab-play{color:#121016}
   </div>
 
   <!-- ================= ABOUT ================= -->
+  <div class="view" id="view-404" hidden>
+    <section class="nf" aria-labelledby="nf-h">
+      <div class="nf-copy">
+        <p class="nf-kicker">Error 404</p>
+        <h1 id="nf-h" tabindex="-1">Watch your step.</h1>
+        <p class="nf-line">This page doesn’t exist, or it’s moved. Everything else is still where I left it.</p>
+        <a class="nf-home" href="#home">Back to Home<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="nf-art" aria-hidden="true">
+        <div class="nf-sign">
+          <svg class="nf-puddle" viewBox="0 0 400 70" focusable="false"><path d="M30 38c10-16 60-22 110-18 30 2 50-8 90-6 60 3 140 6 140 22 0 15-70 22-150 22-50 0-70 6-120 4C50 60 20 52 30 38Z" fill="#9CC3F2" stroke="#1E1B33" stroke-width="4" stroke-linejoin="round"/><path d="M90 40c20-6 50-6 70-3M240 34c20-2 40 0 56 4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>
+          <div class="nf-body">
+            <img src="assets/404/sign.webp" width="626" height="1000" alt="">
+            <span class="nf-caution">Caution</span>
+            <svg class="nf-pict" viewBox="0 0 220 200" focusable="false">
+              <path d="M110 14c6-1 10 2 14 8l84 146c5 9 0 17-10 17H22c-10 1-15-8-10-17L96 22c4-6 8-8 14-8Z" fill="none" stroke="#1E1B33" stroke-width="11" stroke-linejoin="round"/>
+              <g class="nf-fig nf-f1" fill="none" stroke="#1E1B33" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="96" r="12" fill="#1E1B33" stroke="none"/><path d="M92 112l38 22M106 120l-14 30M130 134l26-10M118 128l26-30"/><path d="M40 168h150" stroke-width="7"/></g>
+              <g class="nf-fig nf-f2" fill="none" stroke="#1E1B33" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><circle cx="72" cy="124" r="12" fill="#1E1B33" stroke="none"/><path d="M86 134l44 6M106 138l-26 20M130 140l30-24M120 140l18-40"/><path d="M40 168h150" stroke-width="7"/></g>
+            </svg>
+            <span class="nf-code">404</span>
+            <span class="nf-sub">Page not found</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <div class="view" id="view-about" hidden>
     <!-- About is her own case file: portrait with a childhood snapshot clipped over it, then everything a recruiter needs in one table -->
     <section class="pfile" aria-labelledby="about-h">
@@ -4504,13 +4558,24 @@ var BAND=[{"id": "adam", "n": "Adam Levine", "role": "LEAD SINGER", "since": "Fo
   }
 
   /* Router */
-  var views = { home:"view-home", work:"view-work", play:"view-play", about:"view-about" };
-  var titles = { home:"Naza Mgbahurike, product designer", work:"Work | Naza Mgbahurike", play:"Play | Naza Mgbahurike", about:"About | Naza Mgbahurike" };
+  var views = { home:"view-home", work:"view-work", play:"view-play", about:"view-about", notfound:"view-404" };
+  var titles = { home:"Naza Mgbahurike, product designer", work:"Work | Naza Mgbahurike", play:"Play | Naza Mgbahurike", about:"About | Naza Mgbahurike", notfound:"Page not found | Naza Mgbahurike" };
+  /* Not found: the sign gets set down with a wobble, then the figure slips a few times */
+  var nfTimer = null;
+  function playNotFound(){
+    var nf = $(".nf"); if (!nf) return;
+    clearInterval(nfTimer); nf.classList.remove("is-go","is-slip");
+    if (reduce.matches) return;
+    void nf.offsetWidth; nf.classList.add("is-go");
+    var n = 0;
+    setTimeout(function(){ nfTimer = setInterval(function(){ nf.classList.toggle("is-slip"); if (++n >= 6){ clearInterval(nfTimer); nf.classList.add("is-slip"); } }, 220); }, 1100);
+  }
   function route(moveFocus){
     var name = location.hash.replace("#", "") || "home";
     var proj = null;
     projects.forEach(function(p){ if (p.id === name) proj = p; });
-    if (!proj && !views[name]) name = "home";
+    if (!proj && !views[name]) name = (name === "home" || name === "") ? "home" : "notfound";
+    if (window.__NOT_FOUND && !location.hash) name = "notfound";
     var viewId = proj ? "view-case" : views[name];
     $$(".view").forEach(function(v){ v.hidden = v.id !== viewId; });
     var tabKey = proj ? "work" : name;
@@ -4518,6 +4583,7 @@ var BAND=[{"id": "adam", "n": "Adam Levine", "role": "LEAD SINGER", "since": "Fo
       if (t.getAttribute("data-tab") === tabKey) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
     });
     if (proj) renderCase(proj);
+    if (name === "notfound") playNotFound();
     document.title = proj ? proj.name + " | Naza Mgbahurike" : titles[name];
     window.scrollTo(0, 0);
     if (moveFocus){ var h = $("#" + viewId + " h1"); if (h) h.focus({ preventScroll: true }); }
